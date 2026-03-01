@@ -1,33 +1,44 @@
-const homePage = document.getElementById("home-page");
-const URL = "./data.json";
+const input = document.querySelector(".input");
+      const container = document.querySelector(".container");
+      const URL = "./data.json";
 
-async function add() {
-  const promise = await fetch(URL);
-  const data = await promise.json();
+      let countries = [];
 
-  const grid = document.createElement("div");
-  grid.className = "countries-grid";
+      async function add() {
+        const response = await fetch(URL);
+        const data = await response.json();
 
-  data.forEach((country) => {
-    const card = document.createElement("div");
-    card.className = "country-card";
+        countries = data;
+        show(countries);
+      }
 
-    card.innerHTML = `
-      <div class="flag-container">
-        <img src="${country.flags.png}" alt="${country.name} Flag" />
-      </div>
-      <div class="card-body">
-        <h3 class="country-name">${country.name}</h3>
-        <p><strong>Population:</strong> ${country.population}</p>
-        <p><strong>Region:</strong> ${country.region}</p>
-        <p><strong>Capital:</strong> ${country.capital}</p>
-      </div>
-    `;
+      function show(countries) {
+        container.innerHTML = "";
 
-    grid.appendChild(card);
-  });
+        countries.forEach((el) => {
+          const div = document.createElement("div");
+          div.className = "gretcart";
 
-  homePage.appendChild(grid);
-}
+          div.innerHTML = `
+            <img src="${el.flags.png}" />
+            <h3>${el.name}</h3>
+            <p><b>Population:</b> ${el.population}</p>
+            <p><b>Region:</b> ${el.region}</p>
+            <p><b>Capital:</b> ${el.capital}</p>
+          `;
 
-add();
+          container.appendChild(div);
+        });
+      }
+
+      input.addEventListener("input", () => {
+        const value = input.value.toLowerCase();
+
+        const filtered = countries.filter((el) =>
+          el.name.toLowerCase().includes(value),
+        );
+
+        show(filtered);
+      });
+
+      add();
